@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MushafApp.Views.Pages.HizbListPage"
+             Title="الأحزاب"
+             FlowDirection="RightToLeft"
+             BackgroundColor="#F7F4EE">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="10,10,10,10"
+                             Spacing="10">
+
+            <Label Text="الأحزاب"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#2A241E"
+                   HorizontalTextAlignment="Start" />
+
+            <Label Text="انتقل مباشرة إلى بداية الحزب"
+                   FontSize="15"
+                   TextColor="#8D7F70"
+                   HorizontalTextAlignment="Start"
+                   Margin="0,0,0,2" />
+
+            <CollectionView ItemsSource="{Binding HizbItems}"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame CornerRadius="22"
+                               Padding="20,2,10,2"
+                               Margin="0,0,0,8"
+                               HasShadow="False"
+                               BorderColor="#E5D9C8"
+                               BackgroundColor="#FFFDF8">
+
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnHizbTapped"
+                                                      CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+
+                            <Grid RowDefinitions="Auto,Auto"
+                                  ColumnDefinitions="*,Auto"
+                                  RowSpacing="14"
+                                  ColumnSpacing="16">
+
+                                <Grid Grid.Row="1"
+                                      Grid.Column="0"
+                                      Grid.ColumnSpan="2"
+                                      ColumnDefinitions="45,120,70,70"
+                                      ColumnSpacing="18"
+                                      FlowDirection="RightToLeft"
+                                      HorizontalOptions="Center"
+                                      VerticalOptions="Center">
+
+                                    <!-- رقم الحزب -->
+                                    <Label Grid.Column="0"
+                                           Text="{Binding Number}"
+                                           FontSize="15"
+                                           TextColor="#9A8E80"
+                                           VerticalTextAlignment="Center" />
+
+                                    <!-- بداية الحزب -->
+                                    <Label Grid.Column="1"
+                                           Text="{Binding DisplayText}"
+                                           FontFamily="QuranCommon"
+                                           FontSize="18"
+                                           TextColor="#2F2A24"
+                                           LineBreakMode="NoWrap"
+                                           VerticalTextAlignment="Center" />
+
+                                    <!-- السورة -->
+                                    <Label Grid.Column="2"
+                                           Text="{Binding StartSurahName}"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           TextColor="#4B4036"
+                                           VerticalTextAlignment="Center" />
+
+                                    <!-- الصفحة -->
+                                    <Label Grid.Column="3"
+                                           Text="{Binding StartPage, StringFormat='صفحة {0}'}"
+                                           FontSize="15"
+                                           TextColor="#C4934B"
+                                           VerticalTextAlignment="Center" />
+                                </Grid>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

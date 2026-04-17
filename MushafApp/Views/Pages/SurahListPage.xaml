@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MushafApp.Models"
+             x:Class="MushafApp.Views.Pages.SurahListPage"
+             Title="السور"
+             BackgroundColor="#F7F3EC"
+             FlowDirection="RightToLeft">
+
+    <Grid RowDefinitions="Auto,Auto,*"
+          Padding="20,20,20,16"
+          RowSpacing="16">
+
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0"
+                             Spacing="6">
+            <Label Text="السور"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextColor="#2F2A24" />
+
+            <Label Text="تصفح سور القرآن الكريم بسهولة"
+                   FontSize="15"
+                   TextColor="#7A6F63" />
+        </VerticalStackLayout>
+
+        <!-- Search -->
+        <Border Grid.Row="1"
+                Padding="14,8"
+                BackgroundColor="#FFFDF8"
+                Stroke="#E5D9C8"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 18">
+            <SearchBar Placeholder="ابحث باسم السورة أو رقمها"
+                       Text="{Binding SearchText}"
+                       BackgroundColor="Transparent"
+                       TextColor="#2F2A24"
+                       PlaceholderColor="#9A8F84"
+                       CancelButtonColor="#7A6F63" />
+        </Border>
+
+        <!-- List -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Surahs}"
+                        SelectionMode="None"
+                        Margin="0"
+                        ItemsLayout="VerticalList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Surah">
+                    <Frame Margin="0,0,0,14"
+                           Padding="16"
+                           CornerRadius="24"
+                           HasShadow="False"
+                           BorderColor="#E5D9C8"
+                           BackgroundColor="#FFFDF8">
+
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              RowDefinitions="Auto,Auto,Auto"
+                              ColumnSpacing="14"
+                              RowSpacing="8">
+
+                            <!-- Surah Number -->
+                            <Border Grid.RowSpan="3"
+                                    Grid.Column="0"
+                                    WidthRequest="52"
+                                    HeightRequest="52"
+                                    BackgroundColor="#EADFCF"
+                                    StrokeThickness="0"
+                                    VerticalOptions="Start"
+                                    StrokeShape="RoundRectangle 16">
+                                <Label Text="{Binding Id}"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalTextAlignment="Center"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="#5C4630" />
+                            </Border>
+
+                            <!-- Surah Name -->
+                            <Label Grid.Row="0"
+                                   Grid.Column="1"
+                                   Text="{Binding ArabicName}"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="#2F2A24"
+                                   LineBreakMode="TailTruncation" />
+
+                            <!-- Listen Button -->
+                            <Button Grid.Row="0"
+                                    Grid.Column="2"
+                                    Text="استماع"
+                                    FontSize="13"
+                                    FontAttributes="Bold"
+                                    BackgroundColor="#EADFCF"
+                                    TextColor="#5C4630"
+                                    CornerRadius="16"
+                                    Padding="14,8"
+                                    Clicked="OnListenClicked"
+                                    CommandParameter="{Binding .}" />
+
+                            
+
+                            <!-- Revelation Place + Verses -->
+                            <HorizontalStackLayout Grid.Row="1"
+                                                   Grid.Column="1"
+                                                   Spacing="8">
+                                <Border Padding="10,4"
+                                        StrokeThickness="0"
+                                        BackgroundColor="#EFE7D7"
+                                        HorizontalOptions="Start"
+                                        StrokeShape="RoundRectangle 12">
+                                    <Label Text="{Binding RevelationPlaceArabic}"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="#6B5A45" />
+                                </Border>
+
+                                <Label Text="{Binding VersesCount, StringFormat='عدد الآيات: {0}'}"
+                                       FontSize="13"
+                                       TextColor="#7A6F63"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+
+                            <!-- Tap Area -->
+                            <Label Grid.Row="2"
+                                   Grid.Column="1"
+                                   Text="اضغط لفتح السورة"
+                                   FontSize="12"
+                                   TextColor="#A09386" />
+
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnSurahTapped"
+                                                      CommandParameter="{Binding .}" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="24"
+                                     Spacing="10"
+                                     HorizontalOptions="Center"
+                                     VerticalOptions="Center">
+                    <Label Text="لا توجد نتائج"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#2F2A24"
+                           HorizontalTextAlignment="Center" />
+
+                    <Label Text="جرّب اسم سورة آخر أو رقمًا مختلفًا"
+                           FontSize="14"
+                           TextColor="#7A6F63"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,196 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net9.0-android;net9.0-ios;net9.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net8.0-windows10.0.19041.0</TargetFrameworks>
+		<!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
+		<!-- <TargetFrameworks>$(TargetFrameworks);net8.0-tizen</TargetFrameworks> -->
+
+		<!-- Note for MacCatalyst:
+		The default runtime is maccatalyst-x64, except in Release config, in which case the default is maccatalyst-x64;maccatalyst-arm64.
+		When specifying both architectures, use the plural <RuntimeIdentifiers> instead of the singular <RuntimeIdentifier>.
+		The Mac App Store will NOT accept apps with ONLY maccatalyst-arm64 indicated;
+		either BOTH runtimes must be indicated or ONLY macatalyst-x64. -->
+		<!-- For example: <RuntimeIdentifiers>maccatalyst-x64;maccatalyst-arm64</RuntimeIdentifiers> -->
+
+		<OutputType>Exe</OutputType>
+		<RootNamespace>MushafApp</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<!-- Display name -->
+		<ApplicationTitle>MushafApp</ApplicationTitle>
+
+		<!-- App Identifier -->
+		<ApplicationId>com.companyname.mushafapp</ApplicationId>
+
+		<!-- Versions -->
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">11.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">13.1</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- App Icon -->
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
+
+		<!-- Splash Screen -->
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
+
+		<!-- Images -->
+		<MauiImage Include="Resources\Images\*" />
+		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
+
+		<!-- Custom Fonts -->
+		<MauiFont Include="Resources\Fonts\*" />
+
+		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Remove="Resources\Images\Player\about.png" />
+	  <None Remove="Resources\Images\Player\ayaDecrement.png" />
+	  <None Remove="Resources\Images\Player\close.png" />
+	  <None Remove="Resources\Images\Player\help.png" />
+	  <None Remove="Resources\Images\Player\icon.png" />
+	  <None Remove="Resources\Images\Player\icon_64.png" />
+	  <None Remove="Resources\Images\Player\pause.png" />
+	  <None Remove="Resources\Images\Player\pause_pressed.png" />
+	  <None Remove="Resources\Images\Player\pause_pressed_stalled.png" />
+	  <None Remove="Resources\Images\Player\pause_rollover.png" />
+	  <None Remove="Resources\Images\Player\pause_rollover_stalled.png" />
+	  <None Remove="Resources\Images\Player\pause_stalled.png" />
+	  <None Remove="Resources\Images\Player\play.png" />
+	  <None Remove="Resources\Images\Player\play_disable.png" />
+	  <None Remove="Resources\Images\Player\play_pressed.png" />
+	  <None Remove="Resources\Images\Player\play_rollover.png" />
+	  <None Remove="Resources\Images\Player\preferences.png" />
+	  <None Remove="Resources\Images\Player\quran.png" />
+	  <None Remove="Resources\Images\Player\repeat.png" />
+	  <None Remove="Resources\Images\Player\search.png" />
+	  <None Remove="Resources\Images\Player\selection.png" />
+	  <None Remove="Resources\Images\Player\setting.png" />
+	  <None Remove="Resources\Images\Player\skip_back.png" />
+	  <None Remove="Resources\Images\Player\skip_back_pressed.png" />
+	  <None Remove="Resources\Images\Player\skip_back_rollover.png" />
+	  <None Remove="Resources\Images\Player\skip_forward.png" />
+	  <None Remove="Resources\Images\Player\skip_forward_pressed.png" />
+	  <None Remove="Resources\Images\Player\skip_forward_rollover.png" />
+	  <None Remove="Resources\Images\Player\stop.png" />
+	  <None Remove="Resources\Images\Player\stop_disable.png" />
+	  <None Remove="Resources\Images\Player\stop_mode.png" />
+	  <None Remove="Resources\Images\Player\stop_pressed.png" />
+	  <None Remove="Resources\Images\Player\stop_rollover.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Maui" Version="9.0.3" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="$(MauiVersion)" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="8.0.1" />
+		<PackageReference Include="Plugin.Maui.Audio" Version="3.1.1" />
+		<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Data\Database\" />
+	  <Folder Include="Data\Repositories\" />
+	  <Folder Include="Controls\" />
+	  <Folder Include="Views\Components\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiImage Include="Resources\Images\Player\about.png" />
+	  <MauiImage Include="Resources\Images\Player\ayadecrement.png" />
+	  <MauiImage Include="Resources\Images\Player\close.png" />
+	  <MauiImage Include="Resources\Images\Player\mode_continue.png" />
+	  <MauiImage Include="Resources\Images\Player\help.png" />
+	  <MauiImage Include="Resources\Images\Player\icon.png" />
+	  <MauiImage Include="Resources\Images\Player\icon_64.png" />
+	  <MauiImage Include="Resources\Images\Player\pause.png" />
+	  <MauiImage Include="Resources\Images\Player\pause_pressed.png" />
+	  <MauiImage Include="Resources\Images\Player\pause_pressed_stalled.png" />
+	  <MauiImage Include="Resources\Images\Player\pause_rollover.png" />
+	  <MauiImage Include="Resources\Images\Player\pause_rollover_stalled.png" />
+	  <MauiImage Include="Resources\Images\Player\pause_stalled.png" />
+	  <MauiImage Include="Resources\Images\Player\play.png" />
+	  <MauiImage Include="Resources\Images\Player\play_disable.png" />
+	  <MauiImage Include="Resources\Images\Player\play_pressed.png" />
+	  <MauiImage Include="Resources\Images\Player\play_rollover.png" />
+	  <MauiImage Include="Resources\Images\Player\preferences.png" />
+	  <MauiImage Include="Resources\Images\Player\quran.png" />
+	  <MauiImage Include="Resources\Images\Player\repeat.png" />
+	  <MauiImage Include="Resources\Images\Player\search.png" />
+	  <MauiImage Include="Resources\Images\Player\selection.png" />
+	  <MauiImage Include="Resources\Images\Player\setting.png" />
+	  <MauiImage Include="Resources\Images\Player\skip_back.png" />
+	  <MauiImage Include="Resources\Images\Player\skip_back_pressed.png" />
+	  <MauiImage Include="Resources\Images\Player\skip_back_rollover.png" />
+	  <MauiImage Include="Resources\Images\Player\skip_forward.png" />
+	  <MauiImage Include="Resources\Images\Player\skip_forward_pressed.png" />
+	  <MauiImage Include="Resources\Images\Player\skip_forward_rollover.png" />
+	  <MauiImage Include="Resources\Images\Player\stop.png" />
+	  <MauiImage Include="Resources\Images\Player\stop_disable.png" />
+	  <MauiImage Include="Resources\Images\Player\stop_mode.png" />
+	  <MauiImage Include="Resources\Images\Player\stop_pressed.png" />
+	  <MauiImage Include="Resources\Images\Player\stop_rollover.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Update="Views\Pages\AdhanPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Pages\AzkarPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Pages\HizbListPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Pages\HomePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Pages\JuzListPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Pages\KhatmaPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Pages\PrayerPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Pages\QiblaPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Pages\QuranIndexesPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Pages\QuranPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Pages\RamadanPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Pages\RubListPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Pages\SettingsPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Pages\SurahListPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Pages\WidgetsPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	</ItemGroup>
+
+</Project>

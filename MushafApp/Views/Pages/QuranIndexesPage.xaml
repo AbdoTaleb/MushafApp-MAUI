@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MushafApp.Views.Pages.QuranIndexesPage"
+             Title="التنقل داخل المصحف"
+             FlowDirection="RightToLeft"
+             BackgroundColor="#F7F3EC">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,24"
+                             Spacing="16">
+
+            <Label Text="التنقل داخل المصحف"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#2F2A24" />
+
+            <Label Text="اختر طريقة التنقل"
+                   FontSize="15"
+                   TextColor="#7A6F63" />
+
+            <!-- الأجزاء -->
+            <Frame CornerRadius="22"
+                   Padding="18"
+                   HasShadow="False"
+                   BorderColor="#E5D9C8"
+                   BackgroundColor="#FFFDF8">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="الأجزاء"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#2F2A24" />
+
+                    <Label Text="ابدأ من بداية أي جزء"
+                           FontSize="14"
+                           TextColor="#7A6F63" />
+                </VerticalStackLayout>
+
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnJuzTapped" />
+                </Frame.GestureRecognizers>
+            </Frame>
+
+            <!-- الأحزاب -->
+            <Frame CornerRadius="22"
+                   Padding="18"
+                   HasShadow="False"
+                   BorderColor="#E5D9C8"
+                   BackgroundColor="#FFFDF8">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="الأحزاب"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#2F2A24" />
+
+                    <Label Text="تنقل سريع بين الأحزاب (قريبًا)"
+                           FontSize="14"
+                           TextColor="#7A6F63" />
+                </VerticalStackLayout>
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnHizbTapped" />
+                </Frame.GestureRecognizers>
+            </Frame>
+
+            <!-- الأرباع -->
+            <Frame CornerRadius="22"
+                   Padding="18"
+                   HasShadow="False"
+                   BorderColor="#E5D9C8"
+                   BackgroundColor="#FFFDF8">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="الأرباع"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#2F2A24" />
+
+                    <Label Text="تنقل حسب أرباع الأحزاب"
+                           FontSize="14"
+                           TextColor="#7A6F63" />
+                </VerticalStackLayout>
+
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnRubTapped" />
+                </Frame.GestureRecognizers>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

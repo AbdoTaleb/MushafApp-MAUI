@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MushafApp.Views.Pages.MushafPage"
+             BackgroundColor="White"
+             Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <AbsoluteLayout x:Name="RootLayout">
+
+            <!-- Mushaf image -->
+            <Image x:Name="PageImage"
+                   Aspect="Fill">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnScreenTapped" />
+                </Image.GestureRecognizers>
+            </Image>
+
+            <!-- Overlay layer -->
+            <AbsoluteLayout x:Name="OverlayLayer"
+                            InputTransparent="False">
+                <AbsoluteLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnScreenTapped" />
+                </AbsoluteLayout.GestureRecognizers>
+            </AbsoluteLayout>
+
+            <!-- Top navigation bar -->
+            <Grid x:Name="TopBar"
+                  IsVisible="False"
+                  Opacity="0"
+                  BackgroundColor="#CC000000"
+                  Padding="12,18,12,12"
+                  ColumnDefinitions="Auto,*,Auto"
+                  AbsoluteLayout.LayoutBounds="0,0,1,-1"
+                  AbsoluteLayout.LayoutFlags="WidthProportional">
+
+                <Label Grid.Column="0"
+                       Text="←"
+                       FontSize="28"
+                       TextColor="White"
+                       VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <Label x:Name="TitleLabel"
+                       Grid.Column="1"
+                       Text="المصحف"
+                       FontSize="20"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+
+                <Label Grid.Column="2"
+                       Text="☰"
+                       FontSize="24"
+                       TextColor="White"
+                       VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnMainMenuTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+
+            <!-- Bottom navigation bar -->
+            <Grid x:Name="BottomBar"
+                  IsVisible="False"
+                  Opacity="0"
+                  BackgroundColor="#CC000000"
+                  Padding="16,12"
+                  ColumnDefinitions="*,Auto,Auto,*"
+                  AbsoluteLayout.LayoutBounds="0,1,1,-1"
+                  AbsoluteLayout.LayoutFlags="PositionProportional,WidthProportional">
+
+                <Button Grid.Column="1"
+                        Text="السابق"
+                        Clicked="OnPreviousPageClicked"
+                        BackgroundColor="#E8DCCB"
+                        TextColor="#2E2A25"
+                        CornerRadius="18"
+                        Padding="18,10"
+                        Margin="0,0,8,0" />
+
+                <Button Grid.Column="2"
+                        Text="التالي"
+                        Clicked="OnNextPageClicked"
+                        BackgroundColor="#E8DCCB"
+                        TextColor="#2E2A25"
+                        CornerRadius="18"
+                        Padding="18,10"
+                        Margin="8,0,0,0" />
+            </Grid>
+
+          
+            <!-- Mini Player -->
+            <Border x:Name="MiniPlayerContainer"
+                    IsVisible="False"
+                    Opacity="0"
+                    TranslationY="140"
+                    BackgroundColor="#FFFDF8"
+                    Stroke="#E5D9C8"
+                    StrokeThickness="1"
+                    Padding="14,10"
+                    Margin="10,0,10,12"
+                    AbsoluteLayout.LayoutBounds="0.5,1,0.96,-1"
+                    AbsoluteLayout.LayoutFlags="PositionProportional,WidthProportional"
+                    StrokeShape="RoundRectangle 22">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <!-- Header -->
+                    <Grid ColumnDefinitions="Auto,Auto,*,Auto"
+                          ColumnSpacing="10">
+
+                        <!-- Close -->
+                        <ImageButton Grid.Column="0"
+                                     Source="Player/close.png"
+                                     BackgroundColor="Transparent"
+                                     WidthRequest="24"
+                                     HeightRequest="24"
+                                     Clicked="OnMiniPlayerCloseClicked" />
+
+                        <!-- Settings -->
+                        <ImageButton Grid.Column="1"
+                                     Source="Player/setting.png"
+                                     BackgroundColor="Transparent"
+                                     WidthRequest="24"
+                                     HeightRequest="24"
+                                     Clicked="OnMiniPlayerSettingsClicked" />
+
+                        <!-- Title area -->
+                        <VerticalStackLayout Grid.Column="2"
+                                             Spacing="1">
+                            <Label Text="{Binding CurrentPlayingSurahTitle}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#2F2A24"
+                                   HorizontalTextAlignment="Center"
+                                   LineBreakMode="TailTruncation" />
+
+                            <Label Text="{Binding CurrentReciterName}"
+                                   FontSize="12"
+                                   TextColor="#7A6F63"
+                                   HorizontalTextAlignment="Center"
+                                   LineBreakMode="TailTruncation" />
+                        </VerticalStackLayout>
+
+                        <!-- Ayah number -->
+                        <Label Grid.Column="3"
+                               Text="{Binding CurrentPlayingAyah, StringFormat='الآية {0}'}"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="#5C4630"
+                               Margin="10"
+                               VerticalOptions="Center" />
+                    </Grid>
+
+                    <!-- Ayah text -->
+                    <Label Text="{Binding CurrentPlayingAyahText}"
+                           FontSize="16"
+                           TextColor="#2F2A24"
+                           HorizontalTextAlignment="Center"
+                           LineBreakMode="TailTruncation"
+                           MaxLines="2" />
+
+                    <!-- Controls -->
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,*"
+                          ColumnSpacing="14"
+                          HorizontalOptions="Center">
+
+                        <!-- Stop on left -->
+                        <ImageButton Grid.Column="0"
+                                     Source="Player/stop.png"
+                                     BackgroundColor="Transparent"
+                                     WidthRequest="30"
+                                     HeightRequest="30"
+                                     Clicked="OnMiniPlayerStopClicked" />
+
+                        
+
+                        <ImageButton Grid.Column="1"
+                                     Source="Player/skip_back.png"
+                                     BackgroundColor="Transparent"
+                                     WidthRequest="30"
+                                     HeightRequest="30"
+                                     Clicked="OnMiniPlayerPreviousClicked" />
+
+                        <ImageButton x:Name="PlayPauseButton"
+                                     Grid.Column="2"
+                                     Source="Player/play.png"
+                                     BackgroundColor="Transparent"
+                                     WidthRequest="34"
+                                     HeightRequest="34"
+                                     Clicked="OnMiniPlayerPlayPauseClicked" />
+
+                        <ImageButton Grid.Column="3"
+                                     Source="Player/skip_forward.png"
+                                     BackgroundColor="Transparent"
+                                     WidthRequest="30"
+                                     HeightRequest="30"
+                                     Clicked="OnMiniPlayerNextClicked" />
+
+                        <ImageButton x:Name="PlaybackModeButton"
+                                     Grid.Column="5"
+                                     Source="Player/mode_continue.png"
+                                     BackgroundColor="Transparent"
+                                     WidthRequest="22"
+                                     HeightRequest="22"
+                                     Clicked="OnPlaybackModeClicked" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </AbsoluteLayout>
+    </Grid>
+</ContentPage>

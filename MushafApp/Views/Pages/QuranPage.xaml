@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MushafApp.Views.Pages.QuranPage"
+             Title="القرآن"
+             BackgroundColor="#F7F3EC"
+             FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,24,20,32"
+                             Spacing="20">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="القرآن الكريم"
+                       FontSize="30"
+                       FontAttributes="Bold"
+                       TextColor="#2F2A24" />
+
+                <Label Text="اقرأ، استمع، واحفظ مكانك بسهولة"
+                       FontSize="15"
+                       TextColor="#7A6F63" />
+            </VerticalStackLayout>
+
+            <!-- Hero Card -->
+            <Frame CornerRadius="28"
+                   Padding="22"
+                   HasShadow="False"
+                   BorderColor="#E5D9C8"
+                   BackgroundColor="#FFFDF8">
+
+                <Grid RowDefinitions="Auto,Auto,Auto"
+                      ColumnDefinitions="*"
+                      RowSpacing="10">
+
+                    <Label Grid.Row="0"
+                           Text="المصحف"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="#2F2A24" />
+
+                    <Label Grid.Row="1"
+                           Text="اقرأ القرآن بصفحات مطابقة للمصحف الشريف مع تجربة مريحة وأنيقة"
+                           FontSize="15"
+                           LineBreakMode="WordWrap"
+                           TextColor="#6D6257" />
+
+                    <Border Grid.Row="2"
+                            Margin="0,8,0,0"
+                            Padding="14,8"
+                            StrokeThickness="0"
+                            BackgroundColor="#EADFCF"
+                            HorizontalOptions="Start"
+                            StrokeShape="RoundRectangle 18">
+                        <Label Text="افتح المصحف"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#5C4630" />
+                    </Border>
+                </Grid>
+
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnMushafTapped" />
+                </Frame.GestureRecognizers>
+            </Frame>
+
+            <!-- Feature Cards -->
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto,Auto,Auto"
+                  ColumnSpacing="14"
+                  RowSpacing="14">
+
+                <!-- السور -->
+                <Frame Grid.Row="0"
+                       Grid.Column="0"
+                       CornerRadius="24"
+                       Padding="18"
+                       HasShadow="False"
+                       BorderColor="#E5D9C8"
+                       BackgroundColor="#FFFDF8">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="السور"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#2F2A24" />
+                        <Label Text="تصفح سور القرآن بسهولة"
+                               FontSize="13"
+                               TextColor="#7A6F63" />
+                    </VerticalStackLayout>
+
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSurahsTapped" />
+                    </Frame.GestureRecognizers>
+                </Frame>
+
+                <!-- الأجزاء والأحزاب و الأرباع -->
+                <Frame Grid.Row="0"
+                       Grid.Column="1"
+                       CornerRadius="24"
+                       Padding="18"
+                       HasShadow="False"
+                       BorderColor="#E5D9C8"
+                       BackgroundColor="#FFFDF8">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="الأجزاء والأحزاب و الأرباع"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#2F2A24" />
+                        <Label Text="تنقل سريع داخل المصحف"
+                               FontSize="13"
+                               TextColor="#7A6F63" />
+                    </VerticalStackLayout>
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnIndexesTapped" />
+                    </Frame.GestureRecognizers>
+                </Frame>
+
+                <!-- آخر قراءة -->
+                <Frame Grid.Row="1"
+                       Grid.Column="0"
+                       CornerRadius="24"
+                       Padding="18"
+                       HasShadow="False"
+                       BorderColor="#E5D9C8"
+                       BackgroundColor="#FFFDF8">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="آخر قراءة"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#2F2A24" />
+                        <Label Text="ارجع إلى آخر موضع توقفت عنده"
+                               FontSize="13"
+                               TextColor="#7A6F63" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- العلامات المرجعية -->
+                <Frame Grid.Row="1"
+                       Grid.Column="1"
+                       CornerRadius="24"
+                       Padding="18"
+                       HasShadow="False"
+                       BorderColor="#E5D9C8"
+                       BackgroundColor="#FFFDF8">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="العلامات المرجعية"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#2F2A24" />
+                        <Label Text="احفظ صفحاتك وآياتك المهمة"
+                               FontSize="13"
+                               TextColor="#7A6F63" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- الاستماع -->
+                <Frame Grid.Row="2"
+                       Grid.Column="0"
+                       CornerRadius="24"
+                       Padding="18"
+                       HasShadow="False"
+                       BorderColor="#E5D9C8"
+                       BackgroundColor="#FFFDF8">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="الاستماع"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#2F2A24" />
+                        <Label Text="استمع للتلاوة بسهولة"
+                               FontSize="13"
+                               TextColor="#7A6F63" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- التفسير -->
+                <Frame Grid.Row="2"
+                       Grid.Column="1"
+                       CornerRadius="24"
+                       Padding="18"
+                       HasShadow="False"
+                       BorderColor="#E5D9C8"
+                       BackgroundColor="#FFFDF8">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="التفسير"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#2F2A24" />
+                        <Label Text="اقرأ تفسير الآيات بسهولة"
+                               FontSize="13"
+                               TextColor="#7A6F63" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- البحث -->
+                <Frame Grid.Row="3"
+                       Grid.Column="0"
+                       Grid.ColumnSpan="2"
+                       CornerRadius="24"
+                       Padding="18"
+                       HasShadow="False"
+                       BorderColor="#E5D9C8"
+                       BackgroundColor="#FFFDF8">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="البحث"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#2F2A24" />
+                        <Label Text="ابحث عن السور والآيات والمواضيع"
+                               FontSize="13"
+                               TextColor="#7A6F63" />
+                    </VerticalStackLayout>
+                </Frame>
+
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

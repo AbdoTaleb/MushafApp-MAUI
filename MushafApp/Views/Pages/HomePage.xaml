@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MushafApp.Views.Pages.HomePage"
+             Title="الرئيسية"
+             BackgroundColor="#F7F3EC"
+             FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,24,20,32"
+                             Spacing="20">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="القرآن الكريم"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       TextColor="#2F2A24" />
+
+                <Label Text="القرآن والعبادات في مكان واحد"
+                       FontSize="15"
+                       TextColor="#7A6F63" />
+            </VerticalStackLayout>
+
+            <!-- Main Hero Card -->
+            <Frame CornerRadius="28"
+                   Padding="22"
+                   HasShadow="False"
+                   BorderColor="#E5D9C8"
+                   BackgroundColor="#FFFDF8">
+
+                <Grid RowDefinitions="Auto,Auto,Auto"
+                      ColumnDefinitions="*,Auto"
+                      RowSpacing="10">
+
+                    <Label Grid.Row="0"
+                           Grid.Column="0"
+                           Text="قراءة القرآن"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="#2F2A24" />
+
+                    <Label Grid.Row="1"
+                           Grid.Column="0"
+                           Text="ابدأ القراءة من حيث توقفت واستمتع بتجربة مصحف أنيقة ومريحة"
+                           FontSize="15"
+                           LineBreakMode="WordWrap"
+                           TextColor="#6D6257" />
+
+                    <Border Grid.Row="2"
+                            Grid.Column="0"
+                            Margin="0,8,0,0"
+                            Padding="14,8"
+                            StrokeThickness="0"
+                            BackgroundColor="#EADFCF"
+                            HorizontalOptions="Start"
+                            StrokeShape="RoundRectangle 18">
+                        <Label Text="ابدأ القراءة"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#5C4630" />
+                    </Border>
+                </Grid>
+
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnQuranTapped" />
+                </Frame.GestureRecognizers>
+            </Frame>
+
+            <!-- Sections -->
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto,Auto,Auto"
+                  ColumnSpacing="14"
+                  RowSpacing="14">
+
+                <!-- الصلاة -->
+                <Frame Grid.Row="0"
+                       Grid.Column="0"
+                       CornerRadius="24"
+                       Padding="18"
+                       HasShadow="False"
+                       BorderColor="#E5D9C8"
+                       BackgroundColor="#FFFDF8">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="الصلاة"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#2F2A24" />
+                        <Label Text="مواقيت الصلاة والتنبيهات"
+                               FontSize="13"
+                               TextColor="#7A6F63" />
+                    </VerticalStackLayout>
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnPrayerTapped" />
+                    </Frame.GestureRecognizers>
+                </Frame>
+
+                <!-- الأذان -->
+                <Frame Grid.Row="0"
+                       Grid.Column="1"
+                       CornerRadius="24"
+                       Padding="18"
+                       HasShadow="False"
+                       BorderColor="#E5D9C8"
+                       BackgroundColor="#FFFDF8">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="الأذان"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#2F2A24" />
+                        <Label Text="أصوات الأذان والإعدادات"
+                               FontSize="13"
+                               TextColor="#7A6F63" />
+                    </VerticalStackLayout>
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAdhanTapped" />
+                    </Frame.GestureRecognizers>
+                </Frame>
+
+                <!-- الأذكار -->
+                <Frame Grid.Row="1"
+                       Grid.Column="0"
+                       Grid.ColumnSpan="2"
+                       CornerRadius="24"
+                       Padding="18"
+                       HasShadow="False"
+                       BorderColor="#E5D9C8"
+                       BackgroundColor="#FFFDF8">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="الأذكار"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#2F2A24" />
+                        <Label Text="أذكار الصباح والمساء وأذكار يومية"
+                               FontSize="13"
+                               TextColor="#7A6F63" />
+                    </VerticalStackLayout>
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAzkarTapped" />
+                    </Frame.GestureRecognizers>
+                </Frame>
+
+                <!-- رمضان -->
+                <Frame Grid.Row="2"
+                       Grid.Column="0"
+                       CornerRadius="24"
+                       Padding="18"
+                       HasShadow="False"
+                       BorderColor="#E5D9C8"
+                       BackgroundColor="#FFFDF8">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="رمضان"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#2F2A24" />
+                        <Label Text="ميزات خاصة بالشهر المبارك"
+                               FontSize="13"
+                               TextColor="#7A6F63" />
+                    </VerticalStackLayout>
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRamadanTapped" />
+                    </Frame.GestureRecognizers>
+                </Frame>
+
+                <!-- القبلة -->
+                <Frame Grid.Row="2"
+                       Grid.Column="1"
+                       CornerRadius="24"
+                       Padding="18"
+                       HasShadow="False"
+                       BorderColor="#E5D9C8"
+                       BackgroundColor="#FFFDF8">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="القبلة"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#2F2A24" />
+                        <Label Text="تحديد اتجاه القبلة بسهولة"
+                               FontSize="13"
+                               TextColor="#7A6F63" />
+                    </VerticalStackLayout>
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnQiblaTapped" />
+                    </Frame.GestureRecognizers>
+                </Frame>
+
+                <!-- الختمة -->
+                <Frame Grid.Row="3"
+                       Grid.Column="0"
+                       CornerRadius="24"
+                       Padding="18"
+                       HasShadow="False"
+                       BorderColor="#E5D9C8"
+                       BackgroundColor="#FFFDF8">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="الختمة"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#2F2A24" />
+                        <Label Text="تابع تقدمك في القراءة"
+                               FontSize="13"
+                               TextColor="#7A6F63" />
+                    </VerticalStackLayout>
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnKhatmaTapped" />
+                    </Frame.GestureRecognizers>
+                </Frame>
+
+                <!-- الودجات -->
+                <Frame Grid.Row="3"
+                       Grid.Column="1"
+                       CornerRadius="24"
+                       Padding="18"
+                       HasShadow="False"
+                       BorderColor="#E5D9C8"
+                       BackgroundColor="#FFFDF8">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="الودجات"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#2F2A24" />
+                        <Label Text="أدوات شاشة رئيسية ذكية"
+                               FontSize="13"
+                               TextColor="#7A6F63" />
+                    </VerticalStackLayout>
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnWidgetsTapped" />
+                    </Frame.GestureRecognizers>
+                </Frame>
+
+            </Grid>
+
+            <!-- Themes -->
+            <Frame CornerRadius="24"
+                   Padding="18"
+                   HasShadow="False"
+                   BorderColor="#E5D9C8"
+                   BackgroundColor="#FFFDF8">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="الوضع الليلي / الثيمات"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#2F2A24" />
+                    <Label Text="خصص شكل التطبيق بما يناسبك"
+                           FontSize="13"
+                           TextColor="#7A6F63" />
+                </VerticalStackLayout>
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSettingsTapped" />
+                </Frame.GestureRecognizers>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
